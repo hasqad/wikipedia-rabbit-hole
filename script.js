@@ -1,5 +1,5 @@
 const COLORS = ['#7F77DD', '#1D9E75', '#378ADD', '#BA7517', '#D85A30'];
-const MAX_LINKS_PER_NODE = 9;
+const MAX_LINKS_PER_NODE = 500;
 const MAX_DEPTH = Infinity;
 
 const nodeColor = d => COLORS[Math.min(d.depth, COLORS.length - 1)];
@@ -148,7 +148,7 @@ async function fetchLinks(title) {
     url.searchParams.set('action',     'query');
     url.searchParams.set('titles',     title);
     url.searchParams.set('prop',       'links');
-    url.searchParams.set('pllimit',    '50');
+    url.searchParams.set('pllimit',    '500');
     url.searchParams.set('format',     'json');
     url.searchParams.set('origin',     '*');
     url.searchParams.set('plnamespace','0');
