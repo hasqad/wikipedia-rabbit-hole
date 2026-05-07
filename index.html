@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wikipedia Rabbit Hole</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <h1>Wikipedia Rabbit Hole</h1>
+    <p class="subtitle">Search any article and explore how knowledge connects. Click nodes to expand.</p>
+
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="Try: Black hole, Sushi, Renaissance, DNA, Rome…" />
+      <button id="search-btn">Explore ↗</button>
+    </div>
+
+    <div class="meta-row">
+      <div class="legend">
+        <span>Depth:</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="dot dot-0"></span>Seed</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="dot dot-1"></span>1</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="dot dot-2"></span>2</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="dot dot-3"></span>3</span>
+        <span style="font-size:11px;color:var(--text3);margin-left:2px">· drag · scroll to zoom · click to expand</span>
+      </div>
+      <div id="status">—</div>
+    </div>
+
+    <div class="main-area">
+      <div id="graph-wrap">
+        <svg id="graph-svg"></svg>
+        <div id="hint">
+          <p>Search an article above to start exploring<br><span style="font-size:11px">Click nodes to expand · Scroll to zoom · Drag to rearrange</span></p>
+        </div>
+        <div id="tooltip"></div>
+      </div>
+      <div id="info-panel">
+        <p>Click any node to read its Wikipedia summary and expand its connections.</p>
+        <br>
+        <p>Drag nodes to rearrange the network. Scroll to zoom in and out.</p>
+      </div>
+    </div>
+
+    <footer>Data from the <a href="https://en.wikipedia.org/api/rest_v1/" target="_blank" rel="noopener" style="color:var(--link)">Wikipedia REST API</a> · Open source · No tracking</footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
